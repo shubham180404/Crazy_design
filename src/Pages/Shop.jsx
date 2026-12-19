@@ -2,82 +2,38 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import { formatINR, useStore } from "../context/StoreContext";
 
-const PRODUCTS = [
-  {
-    id: "shop-1",
-    name: "Street Shirt",
-    category: "Shirts",
-    price: "₹1,299",
-    description: "Relaxed-fit heavyweight cotton overshirt built for everyday street layering.",
-    image:
-      "https://i.pinimg.com/1200x/b6/af/96/b6af96b05fd3ab1c66c53277c8c016c1.jpg",
-  },
-  {
-    id: "shop-2",
-    name: "Premium Brown",
-    category: "Shirts",
-    price: "₹1,199",
-    description: "Earthy washed-cotton button-down with structured collar and matte buttons.",
-    image:
-      "https://i.pinimg.com/736x/45/2a/79/452a7931329b004bc8f5b290bc1c2aed.jpg",
-  },
-  {
-    id: "shop-3",
-    name: "Premium Shirt",
-    category: "Shirts",
-    price: "₹1,499",
-    description: "Tailored urban silhouette crafted with breathable 240 GSM twill fabric.",
-    image:
-      "https://i.pinimg.com/736x/2b/46/66/2b4666b4cdb78d4a7e29854b000ba55f.jpg",
-  },
-  {
-    id: "shop-4",
-    name: "Denim Jacket",
-    category: "Jackets",
-    price: "₹1,399",
-    description: "Distressed boxy denim jacket with reinforced seams and utility pockets.",
-    image:
-      "https://i.pinimg.com/1200x/05/9f/0f/059f0fc25247f6e545ed713686b501d6.jpg",
-  },
-  {
-    id: "shop-5",
-    name: "Zipper T-shirt",
-    category: "T-Shirts",
-    price: "₹999",
-    description: "Drop-shoulder quarter-zip tee in ultra-soft combed cotton jersey.",
-    image:
-      "https://i.pinimg.com/736x/60/e0/75/60e075920f86f2ef3b56c84a177a78ae.jpg",
-  },
-  {
-    id: "shop-6",
-    name: "Leather Jacket",
-    category: "Jackets",
-    price: "₹1,299",
-    description: "Statement faux-leather biker jacket with satin lining and zip cuffs.",
-    image:
-      "https://i.pinimg.com/736x/f0/c6/07/f0c607ba6bfacc57bf275a5c474f05bf.jpg",
-  },
-];
-
-const CATEGORIES = ["All", "Shirts", "Jackets", "T-Shirts"];
+const CATEGORIES = ["All", "Shirts", "Jackets", "T-Shirts", "Wishlist"];
 const SIZES = ["S", "M", "L", "XL"];
 
 export default function Shop() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [selectedSize, setSelectedSize] = useState("M");
   const [category, setCategory] = useState("All");
+  const [sortBy, setSortBy] = useState("featured");
   const [search, setSearch] = useState("");
+
   const { addToCart, cartCount } = useCart();
+  const { products, wishlist, toggleWishlist } = useStore();
   const navigate = useNavigate();
 
   const filteredProducts = useMemo(() => {
-    return PRODUCTS.filter((p) => {
-      const matchCategory = category === "All" || p.category === category;
+    const list = products.filter((p) => {
+      const matchCategory =
+        category === "All"
+          ? true
+          : category === "Wishlist"
+            ? wishlist.includes(p.id)
+            : p.category === category;
       const matchSearch = p.name.toLowerCase().includes(search.toLowerCase());
       return matchCategory && matchSearch;
     });
-  }, [category, search]);
+
+    if (sortBy === "low") return [...list].sort((a, b) => a.price - b.price);
+    if (sortBy === "high") return [...list].sort((a, b) => b.price - a.price);
+    return list;
+  }, [products, category, search, sortBy, wishlist]);
 
   return (
     <section className="min-h-screen bg-[#0f172a] text-white px-6 pt-32 pb-20">
@@ -104,12 +60,12 @@ export default function Shop() {
         </h1>
 
         <p className="text-gray-400 max-w-xl mb-8">
-          Explore our premium streetwear collection crafted for bold minds. Click
-          any item to choose your size.
+          Explore our full streetwear catalog (synced live with the Admin Panel).
+          Click any item to pick your size or save it to your wishlist.
         </p>
 
-        {/* FILTER & SEARCH BAR */}
-        <div className="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center mb-10">
+        {/* FILTER, SORT & SEARCH */}
+        <div className="flex flex-col lg:flex-row gap-4 justify-between items-stretch lg:items-center mb-10">
           <div className="flex flex-wrap gap-2">
             {CATEGORIES.map((cat) => (
               <button
@@ -121,77 +77,108 @@ export default function Shop() {
                     : "border-white/15 text-gray-300 hover:border-rose-500"
                 }`}
               >
-                {cat}
+                {cat === "Wishlist" ? `♥ Wishlist (${wishlist.length})` : cat}
               </button>
             ))}
           </div>
 
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search streetwear..."
-            className="bg-black/40 border border-white/15 rounded-full px-5 py-2 text-sm text-white focus:outline-none focus:border-rose-500 md:w-64"
-          />
+          <div className="flex flex-wrap gap-3">
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="bg-black/40 border border-white/15 rounded-full px-4 py-2 text-sm text-white focus:outline-none focus:border-rose-500"
+            >
+              <option value="featured">Sort: Featured</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+            </select>
+
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search streetwear..."
+              className="bg-black/40 border border-white/15 rounded-full px-5 py-2 text-sm text-white focus:outline-none focus:border-rose-500 md:w-64"
+            />
+          </div>
         </div>
 
         {/* PRODUCTS */}
         {filteredProducts.length === 0 ? (
           <p className="text-gray-400 py-12 text-center">
-            No products match your search.
+            No products match your filter.
           </p>
         ) : (
           <div className="grid gap-7 sm:grid-cols-2 md:grid-cols-3">
-            {filteredProducts.map((product) => (
-              <div
-                key={product.id}
-                className="bg-black/40 border border-white/10 rounded-xl overflow-hidden hover:border-rose-500 transition flex flex-col"
-              >
+            {filteredProducts.map((product) => {
+              const isSaved = wishlist.includes(product.id);
+              return (
                 <div
-                  className="aspect-[3/4] overflow-hidden cursor-pointer relative"
-                  onClick={() => {
-                    setSelectedSize("M");
-                    setSelectedProduct(product);
-                  }}
+                  key={product.id}
+                  className="bg-black/40 border border-white/10 rounded-xl overflow-hidden hover:border-rose-500 transition flex flex-col"
                 >
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="h-full w-full object-cover hover:scale-110 transition duration-500"
-                  />
-                  <span className="absolute top-3 left-3 bg-black/70 backdrop-blur px-3 py-1 rounded-full text-xs text-gray-200">
-                    {product.category}
-                  </span>
-                </div>
-
-                <div className="p-4 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="font-semibold text-lg">{product.name}</h3>
-                    <p className="text-sm text-gray-400 mt-1 line-clamp-2">
-                      {product.description}
-                    </p>
-                  </div>
-
-                  <div className="flex justify-between items-center mt-4">
-                    <span className="text-rose-500 font-bold text-lg">
-                      {product.price}
+                  <div
+                    className="aspect-[3/4] overflow-hidden cursor-pointer relative"
+                    onClick={() => {
+                      setSelectedSize("M");
+                      setSelectedProduct(product);
+                    }}
+                  >
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="h-full w-full object-cover hover:scale-110 transition duration-500"
+                    />
+                    <span className="absolute top-3 left-3 bg-black/75 backdrop-blur px-3 py-1 rounded-full text-xs text-gray-200">
+                      {product.tag || product.category}
                     </span>
-
                     <button
-                      onClick={() => addToCart(product, "M")}
-                      className="text-sm px-4 py-1.5 border border-white/20 rounded-full hover:border-rose-500 hover:bg-rose-500 hover:text-white cursor-pointer transition"
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleWishlist(product.id);
+                      }}
+                      className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center backdrop-blur border transition cursor-pointer ${
+                        isSaved
+                          ? "bg-rose-500 border-rose-500 text-white"
+                          : "bg-black/60 border-white/20 text-white hover:border-rose-500"
+                      }`}
+                      aria-label="Toggle wishlist"
                     >
-                      Add to Cart
+                      {isSaved ? "♥" : "♡"}
                     </button>
                   </div>
+
+                  <div className="p-4 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3 className="font-semibold text-lg">{product.name}</h3>
+                      <p className="text-sm text-gray-400 mt-1 line-clamp-2">
+                        {product.description}
+                      </p>
+                    </div>
+
+                    <div className="flex justify-between items-center mt-4">
+                      <span className="text-rose-500 font-bold text-lg">
+                        {formatINR(product.price)}
+                      </span>
+
+                      <button
+                        disabled={!product.inStock}
+                        onClick={() => addToCart(product, "M")}
+                        className="text-sm px-4 py-1.5 border border-white/20 rounded-full hover:border-rose-500 hover:bg-rose-500 hover:text-white cursor-pointer transition disabled:opacity-40 disabled:cursor-not-allowed"
+                      >
+                        {product.inStock ? "Add to Cart" : "Out of Stock"}
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </motion.div>
 
-      {/* PRODUCT QUICK-VIEW MODAL */}
+      {/* QUICK-VIEW MODAL */}
       <AnimatePresence>
         {selectedProduct && (
           <motion.div
@@ -230,7 +217,7 @@ export default function Shop() {
                     {selectedProduct.name}
                   </h2>
                   <p className="text-rose-500 text-xl font-bold mt-2">
-                    {selectedProduct.price}
+                    {formatINR(selectedProduct.price)}
                   </p>
                   <p className="text-gray-400 text-sm mt-3 leading-relaxed">
                     {selectedProduct.description}
@@ -259,13 +246,16 @@ export default function Shop() {
                 </div>
 
                 <button
+                  disabled={!selectedProduct.inStock}
                   onClick={() => {
                     addToCart(selectedProduct, selectedSize);
                     setSelectedProduct(null);
                   }}
-                  className="mt-6 w-full py-3 bg-rose-500 hover:bg-rose-600 rounded-xl font-semibold transition cursor-pointer"
+                  className="mt-6 w-full py-3 bg-rose-500 hover:bg-rose-600 rounded-xl font-semibold transition cursor-pointer disabled:opacity-40"
                 >
-                  Add to Cart — Size {selectedSize}
+                  {selectedProduct.inStock
+                    ? `Add to Cart — Size ${selectedSize}`
+                    : "Currently Out of Stock"}
                 </button>
               </div>
             </motion.div>

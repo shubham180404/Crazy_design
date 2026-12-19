@@ -1,72 +1,19 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { useCart } from "../context/CartContext";
+import { formatINR, useStore } from "../context/StoreContext";
 import { useNavigate } from "react-router-dom";
-
-const PRODUCTS = [
-  {
-    id: "nc-1",
-    name: "Black Jacket",
-    price: "₹1,399",
-    tag: "BEST SELLER",
-    description: "Structured matte-black streetwear jacket with tonal stitching.",
-    image:
-      "https://raejeans.com/cdn/shop/products/H9487729f74c440f58ff46da209ecc3835_clipped_rev_2.jpg?v=1692246649",
-  },
-  {
-    id: "nc-2",
-    name: "Flannel Shirt",
-    price: "₹1,199",
-    tag: "NEW",
-    description: "Brushed heavyweight flannel for effortless layered fits.",
-    image:
-      "https://i.pinimg.com/1200x/b9/af/ae/b9afaee91057cff1bf7b7ead17368b2c.jpg",
-  },
-  {
-    id: "nc-3",
-    name: "Designer Shirt",
-    price: "₹999",
-    tag: "LIMITED",
-    description: "Limited-drop graphic statement shirt with relaxed drape.",
-    image:
-      "https://img.fantaskycdn.com/14ee0cbe5717c8fa117b88a6c4dcabc3_900x.jpeg",
-  },
-  {
-    id: "nc-4",
-    name: "Checked Shirt",
-    price: "₹1,199",
-    tag: "HOT",
-    description: "Classic check pattern reimagined in an oversized street cut.",
-    image:
-      "https://i.pinimg.com/1200x/c7/de/0d/c7de0d811bc523f4cd85a18bead52b85.jpg",
-  },
-  {
-    id: "nc-5",
-    name: "Zipper T-Shirt",
-    price: "₹699",
-    tag: "TRENDING",
-    description: "Minimalist zip-collar tee with breathable cotton blend.",
-    image:
-      "https://i.pinimg.com/1200x/68/5b/21/685b21a84d67fcad17db13a967e37af1.jpg",
-  },
-  {
-    id: "nc-6",
-    name: "Two Pockets Shirt",
-    price: "₹1,299",
-    tag: "PREMIUM",
-    description: "Dual-chest utility pocket overshirt in crisp woven twill.",
-    image:
-      "https://i.pinimg.com/1200x/a2/7d/d8/a27dd8e322e6259614ed475fd682c71a.jpg",
-  },
-];
 
 const SIZES = ["S", "M", "L", "XL"];
 
 export default function NewCollection() {
   const { addToCart, cartCount } = useCart();
+  const { products, wishlist, toggleWishlist } = useStore();
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [selectedSize, setSelectedSize] = useState("M");
   const navigate = useNavigate();
+
+  const newDrops = products.filter((p) => p.collection === "new");
 
   return (
     <section className="min-h-screen bg-[#0f172a] text-white px-6 pt-32 pb-20">
@@ -98,53 +45,71 @@ export default function NewCollection() {
         </p>
 
         <div className="grid gap-7 sm:grid-cols-2 md:grid-cols-3">
-          {PRODUCTS.map((product) => (
-            <div
-              key={product.id}
-              className="group relative bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden hover:border-rose-500 transition flex flex-col"
-            >
+          {newDrops.map((product) => {
+            const isSaved = wishlist.includes(product.id);
+            return (
               <div
-                className="aspect-[3/4] overflow-hidden cursor-pointer relative"
-                onClick={() => {
-                  setSelectedSize("M");
-                  setSelectedProduct(product);
-                }}
+                key={product.id}
+                className="group relative bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden hover:border-rose-500 transition flex flex-col"
               >
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
-                />
-                <span className="absolute top-3 left-3 bg-rose-500 text-white text-[11px] font-bold tracking-wider px-3 py-1 rounded-full">
-                  {product.tag}
-                </span>
-              </div>
-
-              <div className="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 className="text-lg font-semibold tracking-wide">
-                    {product.name}
-                  </h3>
-                  <p className="text-xs text-gray-400 mt-1">
-                    {product.description}
-                  </p>
-                </div>
-
-                <div className="flex justify-between items-center mt-4">
-                  <span className="text-rose-500 text-lg font-bold">
-                    {product.price}
+                <div
+                  className="aspect-[3/4] overflow-hidden cursor-pointer relative"
+                  onClick={() => {
+                    setSelectedSize("M");
+                    setSelectedProduct(product);
+                  }}
+                >
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                  />
+                  <span className="absolute top-3 left-3 bg-rose-500 text-white text-[11px] font-bold tracking-wider px-3 py-1 rounded-full">
+                    {product.tag || "NEW"}
                   </span>
-
                   <button
-                    onClick={() => addToCart(product, "M")}
-                    className="text-sm px-4 py-1.5 border border-white/20 rounded-full hover:border-rose-500 hover:bg-rose-500 hover:text-white transition cursor-pointer"
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleWishlist(product.id);
+                    }}
+                    className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center backdrop-blur border transition cursor-pointer ${
+                      isSaved
+                        ? "bg-rose-500 border-rose-500 text-white"
+                        : "bg-black/60 border-white/20 text-white hover:border-rose-500"
+                    }`}
                   >
-                    Add to Cart
+                    {isSaved ? "♥" : "♡"}
                   </button>
                 </div>
+
+                <div className="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-lg font-semibold tracking-wide">
+                      {product.name}
+                    </h3>
+                    <p className="text-xs text-gray-400 mt-1">
+                      {product.description}
+                    </p>
+                  </div>
+
+                  <div className="flex justify-between items-center mt-4">
+                    <span className="text-rose-500 text-lg font-bold">
+                      {formatINR(product.price)}
+                    </span>
+
+                    <button
+                      disabled={!product.inStock}
+                      onClick={() => addToCart(product, "M")}
+                      className="text-sm px-4 py-1.5 border border-white/20 rounded-full hover:border-rose-500 hover:bg-rose-500 hover:text-white transition cursor-pointer disabled:opacity-40"
+                    >
+                      {product.inStock ? "Add to Cart" : "Out of Stock"}
+                    </button>
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </motion.div>
 
@@ -186,7 +151,7 @@ export default function NewCollection() {
                     {selectedProduct.name}
                   </h2>
                   <p className="text-rose-500 text-xl font-bold mt-2">
-                    {selectedProduct.price}
+                    {formatINR(selectedProduct.price)}
                   </p>
                   <p className="text-gray-400 text-sm mt-3 leading-relaxed">
                     {selectedProduct.description}

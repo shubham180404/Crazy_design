@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useCart, parsePrice } from "../context/CartContext";
+import { formatINR, useStore } from "../context/StoreContext";
 import { useNavigate } from "react-router-dom";
 
 export default function Cart() {
@@ -10,6 +11,7 @@ export default function Cart() {
     clearCart,
     cartSubtotal,
   } = useCart();
+  const { createOrder } = useStore();
   const navigate = useNavigate();
 
   const [promoInput, setPromoInput] = useState("");
@@ -29,12 +31,16 @@ export default function Cart() {
 
   const applyPromo = (e) => {
     e.preventDefault();
-    if (promoInput.trim().toUpperCase() === "CRAZY10") {
+    const code = promoInput.trim().toUpperCase();
+    if (code === "CRAZY10") {
       setDiscountRate(0.1);
       setPromoMessage("CRAZY10 applied: 10% off!");
+    } else if (code === "STREET20") {
+      setDiscountRate(0.2);
+      setPromoMessage("STREET20 applied: 20% off!");
     } else {
       setDiscountRate(0);
-      setPromoMessage("Invalid code. Try CRAZY10 for 10% off.");
+      setPromoMessage("Invalid code. Try CRAZY10 or STREET20.");
     }
   };
 
@@ -43,15 +49,32 @@ export default function Cart() {
     if (!checkout.name.trim() || !checkout.phone.trim() || !checkout.address.trim()) {
       return;
     }
-    const orderId = `CD-${Math.floor(100000 + Math.random() * 900000)}`;
-    setOrderPlaced({
-      orderId,
-      name: checkout.name,
-      total,
+    const created = createOrder({
+      customerName: checkout.name.trim(),
+      phone: checkout.phone.trim(),
+      address: checkout.address.trim(),
       payment: checkout.payment,
+      total,
+      items: cartItems.map((item) => ({
+        id: item.id,
+        name: item.name,
+        size: item.size || "M",
+        quantity: item.quantity,
+        price: parsePrice(item.price),
+      })),
     });
+    setOrderPlaced(created);
     clearCart();
   };
+
+  const whatsappOrderText = `Hi Crazy Design! I'd like to order:\n${cartItems
+    .map(
+      (i) =>
+        `• ${i.name} (${i.size || "M"}) x${i.quantity} — ${formatINR(
+          parsePrice(i.price) * i.quantity,
+        )}`,
+    )
+    .join("\n")}\nTotal: ${formatINR(total)}`;
 
   if (orderPlaced) {
     return (
@@ -62,31 +85,39 @@ export default function Cart() {
             Order <span className="text-rose-500">Confirmed!</span>
           </h1>
           <p className="text-gray-400 text-sm mb-6">
-            Thank you, <span className="text-white font-semibold">{orderPlaced.name}</span>.
-            Your Crazy Design order has been placed.
+            Thank you, <span className="text-white font-semibold">{orderPlaced.customerName}</span>.
+            Your order is now live in our tracker and Admin Panel.
           </p>
           <div className="bg-white/5 border border-white/10 rounded-xl p-4 text-left space-y-2 text-sm mb-6">
             <div className="flex justify-between">
               <span className="text-gray-400">Order ID</span>
-              <span className="font-semibold">{orderPlaced.orderId}</span>
+              <span className="font-semibold">{orderPlaced.id}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-400">Payment Method</span>
-              <span>{orderPlaced.payment}</span>
+              <span className="text-gray-400">Status</span>
+              <span className="text-emerald-400 font-semibold">{orderPlaced.status}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-400">Total Paid</span>
+              <span className="text-gray-400">Total</span>
               <span className="text-rose-500 font-bold">
-                ₹{orderPlaced.total.toLocaleString("en-IN")}
+                {formatINR(orderPlaced.total)}
               </span>
             </div>
           </div>
-          <button
-            onClick={() => navigate("/shop")}
-            className="w-full py-3 bg-rose-500 hover:bg-rose-600 rounded-xl font-semibold transition cursor-pointer"
-          >
-            Continue Shopping
-          </button>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <button
+              onClick={() => navigate("/track")}
+              className="flex-1 py-3 bg-rose-500 hover:bg-rose-600 rounded-xl font-semibold transition cursor-pointer"
+            >
+              Track Order Live
+            </button>
+            <button
+              onClick={() => navigate("/shop")}
+              className="flex-1 py-3 border border-white/20 hover:border-rose-500 rounded-xl font-semibold transition cursor-pointer"
+            >
+              Keep Shopping
+            </button>
+          </div>
         </div>
       </section>
     );
@@ -111,7 +142,6 @@ export default function Cart() {
           </div>
         ) : (
           <div className="grid lg:grid-cols-3 gap-8 items-start">
-            {/* CART ITEMS */}
             <div className="lg:col-span-2 space-y-4">
               {cartItems.map((item) => {
                 const unitPrice = parsePrice(item.price);
@@ -134,7 +164,7 @@ export default function Cart() {
                         </span>
                       </div>
                       <p className="text-rose-500 font-bold mt-1">
-                        {item.price}
+                        {formatINR(unitPrice)}
                       </p>
 
                       <div className="flex items-center gap-3 mt-3">
@@ -162,7 +192,7 @@ export default function Cart() {
 
                     <div className="flex sm:flex-col items-center sm:items-end justify-between gap-3">
                       <span className="font-bold">
-                        ₹{(unitPrice * item.quantity).toLocaleString("en-IN")}
+                        {formatINR(unitPrice * item.quantity)}
                       </span>
                       <button
                         onClick={() =>
@@ -178,7 +208,6 @@ export default function Cart() {
               })}
             </div>
 
-            {/* ORDER SUMMARY & CHECKOUT */}
             <div className="bg-black/40 border border-white/10 rounded-2xl p-6 space-y-5">
               <h2 className="text-xl font-bold">Order Summary</h2>
 
@@ -187,7 +216,7 @@ export default function Cart() {
                   type="text"
                   value={promoInput}
                   onChange={(e) => setPromoInput(e.target.value)}
-                  placeholder="Promo code (CRAZY10)"
+                  placeholder="Promo (CRAZY10 / STREET20)"
                   className="flex-1 bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-rose-500"
                 />
                 <button
@@ -204,23 +233,21 @@ export default function Cart() {
               <div className="space-y-2 text-sm border-t border-white/10 pt-4">
                 <div className="flex justify-between text-gray-300">
                   <span>Subtotal</span>
-                  <span>₹{cartSubtotal.toLocaleString("en-IN")}</span>
+                  <span>{formatINR(cartSubtotal)}</span>
                 </div>
                 {discount > 0 && (
                   <div className="flex justify-between text-emerald-400">
-                    <span>Discount (10%)</span>
-                    <span>-₹{discount.toLocaleString("en-IN")}</span>
+                    <span>Discount</span>
+                    <span>-{formatINR(discount)}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-gray-300">
                   <span>Shipping</span>
-                  <span>{shipping === 0 ? "Free" : `₹${shipping}`}</span>
+                  <span>{shipping === 0 ? "Free" : formatINR(shipping)}</span>
                 </div>
                 <div className="flex justify-between font-bold text-lg border-t border-white/10 pt-3">
                   <span>Total</span>
-                  <span className="text-rose-500">
-                    ₹{total.toLocaleString("en-IN")}
-                  </span>
+                  <span className="text-rose-500">{formatINR(total)}</span>
                 </div>
               </div>
 
@@ -274,8 +301,18 @@ export default function Cart() {
                   type="submit"
                   className="w-full py-3 bg-rose-500 hover:bg-rose-600 rounded-xl font-semibold transition cursor-pointer"
                 >
-                  Place Order — ₹{total.toLocaleString("en-IN")}
+                  Place Order — {formatINR(total)}
                 </button>
+                <a
+                  href={`https://wa.me/916354278060?text=${encodeURIComponent(
+                    whatsappOrderText,
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block w-full py-2.5 border border-emerald-500/50 text-emerald-400 hover:bg-emerald-500 hover:text-black rounded-xl font-semibold text-sm text-center transition"
+                >
+                  Order via WhatsApp
+                </a>
               </form>
             </div>
           </div>

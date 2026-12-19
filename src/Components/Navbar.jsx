@@ -1,18 +1,22 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import { useStore } from "../context/StoreContext";
 
 const NAV_ITEMS = [
   { to: "/", label: "Home" },
   { to: "/shop", label: "Shop" },
-  { to: "/newCollection", label: "New Collection" },
-  { to: "/about", label: "About" },
+  { to: "/newCollection", label: "New Drops" },
+  { to: "/studio", label: "Custom Studio" },
+  { to: "/track", label: "Track Order" },
+  { to: "/admin", label: "Admin" },
   { to: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { cartCount } = useCart();
+  const { wishlist } = useStore();
 
   return (
     <>
@@ -22,7 +26,7 @@ export default function Navbar() {
             CRAZY <span className="text-rose-500 text-2xl">DESIGN</span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-6 text-sm">
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
@@ -38,6 +42,14 @@ export default function Navbar() {
             ))}
 
             <Link
+              to="/shop"
+              title="Saved Wishlist"
+              className="px-3 py-1.5 rounded-full border border-white/15 hover:border-rose-500 transition text-xs font-medium"
+            >
+              ♥ {wishlist.length}
+            </Link>
+
+            <Link
               to="/cart"
               className="relative px-4 py-1.5 rounded-full border border-white/20 hover:border-rose-500 transition text-sm font-medium flex items-center gap-2"
             >
@@ -50,7 +62,7 @@ export default function Navbar() {
             </Link>
           </div>
 
-          <div className="md:hidden flex items-center gap-4">
+          <div className="lg:hidden flex items-center gap-4">
             <Link to="/cart" className="text-sm font-medium text-rose-500">
               Cart ({cartCount})
             </Link>
@@ -79,7 +91,7 @@ export default function Navbar() {
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="p-6 flex flex-col gap-6 text-white">
+        <div className="p-6 flex flex-col gap-5 text-white">
           <button
             onClick={() => setOpen(false)}
             className="self-end text-gray-400 hover:text-white"

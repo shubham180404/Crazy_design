@@ -9,12 +9,15 @@ import NewCollection from "./Pages/NewCollection";
 import PrivacyPolicy from "./Pages/PrivacyPolicy";
 import TermsAndConditions from "./Pages/TermsAndCondition";
 import Cart from "./Pages/Cart";
+import CustomStudio from "./Pages/CustomStudio";
+import TrackOrder from "./Pages/TrackOrder";
+import Admin from "./Pages/Admin";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-black text-white flex flex-col">
       <Navbar />
-      <div className="flex-1 ">
+      <div className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -22,6 +25,9 @@ export default function App() {
           <Route path="/cart" element={<Cart />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/newCollection" element={<NewCollection />} />
+          <Route path="/studio" element={<CustomStudio />} />
+          <Route path="/track" element={<TrackOrder />} />
+          <Route path="/admin" element={<Admin />} />
           <Route path="/privacypolicy" element={<PrivacyPolicy />} />
           <Route path="/termsandcondition" element={<TermsAndConditions />} />
         </Routes>

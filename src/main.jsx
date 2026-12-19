@@ -4,13 +4,16 @@ import "./index.css";
 import App from "./App.jsx";
 import { BrowserRouter } from "react-router-dom";
 import { CartProvider } from "./context/CartContext";
+import { StoreProvider } from "./context/StoreContext";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      <CartProvider>
-        <App />
-      </CartProvider>
+      <StoreProvider>
+        <CartProvider>
+          <App />
+        </CartProvider>
+      </StoreProvider>
     </BrowserRouter>
   </StrictMode>,
 );

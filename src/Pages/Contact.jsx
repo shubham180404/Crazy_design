@@ -1,14 +1,21 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import FabricLightBackground from "../Components/FabricLightBackground";
+import { useStore } from "../context/StoreContext";
 
 export default function Contact() {
+  const { addInquiry } = useStore();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
+    addInquiry({
+      name: form.name.trim(),
+      email: form.email.trim(),
+      message: form.message.trim(),
+    });
     setSent(true);
     setForm({ name: "", email: "", message: "" });
     setTimeout(() => setSent(false), 4000);
@@ -32,8 +39,8 @@ export default function Contact() {
         </h1>
 
         <p className="text-gray-400 max-w-xl mb-12">
-          Have a question, feedback, or collaboration idea? We’d love to hear
-          from you.
+          Have a question, bulk custom order, or collaboration idea? Messages
+          submitted here also appear in the Admin Panel.
         </p>
 
         <div className="grid gap-12 md:grid-cols-2">
@@ -77,7 +84,7 @@ export default function Contact() {
 
               {sent && (
                 <p className="text-emerald-400 text-sm font-medium">
-                  Message sent! We&apos;ll get back to you within 24 hours.
+                  Message sent and logged in Admin Dashboard!
                 </p>
               )}
             </form>
@@ -90,7 +97,7 @@ export default function Contact() {
             </div>
 
             <div>
-              <h3 className="font-semibold mb-2">Phone:</h3>
+              <h3 className="font-semibold mb-2">Phone / WhatsApp:</h3>
               <p className="text-gray-400">+91 6354278060</p>
             </div>
 
