@@ -15,7 +15,7 @@ import Admin from "./Pages/Admin";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col">
+    <div className="min-h-screen bg-[#f6f3ec] text-[#141414] flex flex-col">
       <Navbar />
       <div className="flex-1">
         <Routes>

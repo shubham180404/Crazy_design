@@ -3,15 +3,15 @@ import { FaFacebook, FaInstagram } from "react-icons/fa";
 
 export default function Footer() {
   return (
-    <footer className="bg-black text-white border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-6 py-12 grid gap-10 md:grid-cols-4">
+    <footer className="bg-[#141414] text-[#f6f3ec] border-t border-black/10">
+      <div className="max-w-7xl mx-auto px-6 py-14 grid gap-10 md:grid-cols-4">
         <div>
-          <h2 className="text-2xl font-extrabold tracking-widest">
-            CRAZY <span className="text-rose-500">DESIGN</span>
+          <h2 className="text-2xl font-display font-extrabold tracking-wider">
+            CRAZY <span className="text-[#ff4d42]">DESIGN</span>
           </h2>
-          <p className="mt-4 text-sm text-gray-400">
-            Not just clothing — It’s an attitude. Premium streetwear made for
-            bold minds.
+          <p className="mt-4 text-sm text-gray-400 leading-relaxed">
+            Not just clothing — It’s an attitude. Tailored heavyweight streetwear
+            and custom garments crafted in India.
           </p>
         </div>
 
@@ -19,22 +19,22 @@ export default function Footer() {
           <h3 className="font-semibold mb-4">Explore</h3>
           <ul className="space-y-2 text-sm text-gray-400">
             <li>
-              <Link className="hover:text-rose-500" to="/shop">
+              <Link className="hover:text-white" to="/shop">
                 Shop Collection
               </Link>
             </li>
             <li>
-              <Link className="hover:text-rose-500" to="/newCollection">
+              <Link className="hover:text-white" to="/newCollection">
                 New Drops
               </Link>
             </li>
             <li>
-              <Link className="hover:text-rose-500" to="/studio">
+              <Link className="hover:text-white" to="/studio">
                 Custom Studio
               </Link>
             </li>
             <li>
-              <Link className="hover:text-rose-500" to="/track">
+              <Link className="hover:text-white" to="/track">
                 Track Order
               </Link>
             </li>
@@ -45,22 +45,22 @@ export default function Footer() {
           <h3 className="font-semibold mb-4">Company</h3>
           <ul className="space-y-2 text-sm text-gray-400">
             <li>
-              <Link className="hover:text-rose-500" to="/about">
+              <Link className="hover:text-white" to="/about">
                 About Us
               </Link>
             </li>
             <li>
-              <Link className="hover:text-rose-500" to="/admin">
+              <Link className="hover:text-white" to="/admin">
                 Admin Dashboard
               </Link>
             </li>
             <li>
-              <Link className="hover:text-rose-500" to="/privacypolicy">
+              <Link className="hover:text-white" to="/privacypolicy">
                 Privacy Policy
               </Link>
             </li>
             <li>
-              <Link className="hover:text-rose-500" to="/termsandcondition">
+              <Link className="hover:text-white" to="/termsandcondition">
                 Terms &amp; Conditions
               </Link>
             </li>
@@ -68,13 +68,13 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="font-semibold mb-5">Follow Us</h3>
+          <h3 className="font-semibold mb-5">Connect</h3>
           <div className="flex gap-3">
             <a
               href="https://www.instagram.com/shubham_.shah_/"
               target="_blank"
               rel="noreferrer"
-              className="p-2 rounded-full border border-white/10 hover:bg-rose-500 hover:text-white transition"
+              className="p-2.5 rounded-full border border-white/15 hover:bg-[#c8372d] hover:border-[#c8372d] transition"
             >
               <FaInstagram />
             </a>
@@ -82,7 +82,7 @@ export default function Footer() {
               href="https://wa.me/916354278060"
               target="_blank"
               rel="noreferrer"
-              className="p-2 rounded-full border border-white/10 hover:bg-rose-500 hover:text-white transition"
+              className="p-2.5 rounded-full border border-white/15 hover:bg-[#c8372d] hover:border-[#c8372d] transition"
             >
               <FaFacebook />
             </a>
@@ -90,8 +90,8 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10 py-4 text-center text-sm text-gray-500 flex justify-between items-center max-w-7xl mx-auto px-6">
-        <span>© {new Date().getFullYear()} Crazy Design.</span>
+      <div className="border-t border-white/10 py-5 text-sm text-gray-400 flex justify-between items-center max-w-7xl mx-auto px-6">
+        <span>© {new Date().getFullYear()} Crazy Design Studio.</span>
         <span>All rights reserved.</span>
       </div>
     </footer>

@@ -23,19 +23,22 @@ export default function TrackOrder() {
   };
 
   return (
-    <section className="min-h-screen bg-[#0b1120] text-white px-6 pt-32 pb-20">
+    <section className="min-h-screen bg-[#f6f3ec] text-[#141414] px-6 pt-32 pb-20">
       <div className="max-w-4xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <span className="text-xs uppercase tracking-widest text-rose-500 font-bold">
+          <span className="font-mono-tech text-xs uppercase tracking-[0.25em] text-[#c8372d] font-bold">
             Live Order Tracker
           </span>
           <h1 className="text-4xl font-extrabold mt-2 mb-3">
-            TRACK YOUR <span className="text-rose-500">ORDER</span>
+            TRACK YOUR{" "}
+            <span className="font-serif-editorial italic font-normal text-[#c8372d]">
+              Order
+            </span>
           </h1>
-          <p className="text-gray-400 mb-8">
+          <p className="text-gray-600 mb-8">
             Enter your Crazy Design Order ID (updates made in the Admin Panel
             reflect here immediately).
           </p>
@@ -47,19 +50,18 @@ export default function TrackOrder() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Enter Order ID (e.g. CD-104820)"
-            className="flex-1 bg-black/50 border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-rose-500"
+            className="flex-1 bg-white border border-black/15 rounded-xl px-4 py-3 text-[#141414] focus:outline-none focus:border-[#c8372d]"
           />
           <button
             type="submit"
-            className="px-7 py-3 bg-rose-500 hover:bg-rose-600 rounded-xl font-semibold transition cursor-pointer"
+            className="px-7 py-3 bg-[#141414] hover:bg-[#c8372d] text-white rounded-xl font-semibold transition cursor-pointer"
           >
             Track Order
           </button>
         </form>
 
-        {/* QUICK SAMPLE / RECENT ORDER CHIPS */}
         <div className="flex flex-wrap items-center gap-2 mb-10 text-xs">
-          <span className="text-gray-400">Recent Orders:</span>
+          <span className="text-gray-600">Recent Orders:</span>
           {orders.slice(0, 4).map((o) => (
             <button
               key={o.id}
@@ -68,7 +70,7 @@ export default function TrackOrder() {
                 setQuery(o.id);
                 setSearchedId(o.id);
               }}
-              className="px-3 py-1 rounded-full bg-white/5 border border-white/15 hover:border-rose-500 cursor-pointer"
+              className="px-3 py-1 rounded-full bg-white border border-black/15 hover:border-[#c8372d] cursor-pointer"
             >
               {o.id} ({o.status})
             </button>
@@ -76,31 +78,30 @@ export default function TrackOrder() {
         </div>
 
         {!activeOrder ? (
-          <div className="bg-black/40 border border-white/10 rounded-2xl p-8 text-center text-gray-400">
+          <div className="bg-white border border-black/10 rounded-2xl p-8 text-center text-gray-600">
             No order found with ID <strong>{searchedId}</strong>. Try one of the
             recent Order IDs above or place a new order in your Cart.
           </div>
         ) : (
-          <div className="bg-black/40 border border-white/10 rounded-2xl p-6 md:p-8 space-y-8">
-            <div className="flex flex-wrap justify-between gap-4 border-b border-white/10 pb-5">
+          <div className="bg-white border border-black/10 rounded-2xl p-6 md:p-8 space-y-8 shadow-sm">
+            <div className="flex flex-wrap justify-between gap-4 border-b border-black/10 pb-5">
               <div>
-                <div className="text-xs text-gray-400">Order ID</div>
+                <div className="text-xs text-gray-500">Order ID</div>
                 <div className="text-2xl font-bold">{activeOrder.id}</div>
-                <div className="text-xs text-gray-400 mt-1">
+                <div className="text-xs text-gray-500 mt-1">
                   Placed on {activeOrder.createdAt} · {activeOrder.customerName}
                 </div>
               </div>
               <div className="text-right">
-                <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#c8372d]/10 text-[#c8372d] border border-[#c8372d]/30">
                   {activeOrder.status}
                 </span>
-                <div className="text-xl font-bold text-rose-500 mt-2">
+                <div className="text-xl font-bold text-[#c8372d] mt-2">
                   {formatINR(activeOrder.total)}
                 </div>
               </div>
             </div>
 
-            {/* PROGRESS BAR */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {STEPS.map((step, idx) => {
                 const done = idx <= currentStepIndex;
@@ -109,11 +110,11 @@ export default function TrackOrder() {
                     key={step}
                     className={`p-4 rounded-xl border ${
                       done
-                        ? "border-rose-500 bg-rose-500/10"
-                        : "border-white/10 bg-black/30 opacity-50"
+                        ? "border-[#c8372d] bg-[#c8372d]/10"
+                        : "border-black/10 bg-[#f6f3ec] opacity-55"
                     }`}
                   >
-                    <div className="text-xs font-mono text-gray-400">
+                    <div className="text-xs font-mono-tech text-gray-500">
                       0{idx + 1}
                     </div>
                     <div className="font-semibold mt-1">{step}</div>
@@ -122,16 +123,15 @@ export default function TrackOrder() {
               })}
             </div>
 
-            {/* ITEMS */}
             <div>
-              <h3 className="font-semibold mb-3 text-sm text-gray-300">
+              <h3 className="font-semibold mb-3 text-sm text-gray-700">
                 Items in this shipment
               </h3>
               <div className="space-y-2">
                 {activeOrder.items.map((item, i) => (
                   <div
                     key={`${item.id}-${i}`}
-                    className="flex justify-between text-sm bg-white/5 px-4 py-3 rounded-xl"
+                    className="flex justify-between text-sm bg-[#f6f3ec] px-4 py-3 rounded-xl"
                   >
                     <span>
                       {item.name} ({item.size || "M"}) × {item.quantity}

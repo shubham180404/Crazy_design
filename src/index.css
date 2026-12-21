@@ -3,8 +3,8 @@
 @layer base {
   body {
     font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #050507;
-    color: #f5f2eb;
+    background-color: #f6f3ec;
+    color: #141414;
   }
 
   h1, h2, h3, .font-display {
@@ -37,11 +37,4 @@
 
 .animate-marquee:hover {
   animation-play-state: paused;
-}
-
-.bg-editorial-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
 }

@@ -44,35 +44,38 @@ export default function Shop() {
   };
 
   return (
-    <section className="min-h-screen bg-[#050507] bg-editorial-grid text-[#f5f2eb] px-6 pt-32 pb-20">
+    <section className="min-h-screen bg-[#f6f3ec] text-[#141414] px-6 pt-32 pb-20">
       <button
         onClick={() => navigate("/cart")}
-        className="fixed bottom-6 left-6 z-40 bg-[#ff2e4c] px-5 py-2.5 rounded-full font-medium flex items-center gap-2 shadow-lg cursor-pointer hover:bg-[#e11d48] transition"
+        className="fixed bottom-6 left-6 z-40 bg-[#141414] text-white px-5 py-2.5 rounded-full font-medium flex items-center gap-2 shadow-lg cursor-pointer hover:bg-[#c8372d] transition"
       >
         🛒 View Cart
         {cartCount > 0 && (
-          <span className="bg-black text-white px-2 rounded-full text-sm">
+          <span className="bg-[#c8372d] text-white px-2 rounded-full text-sm">
             {cartCount}
           </span>
         )}
       </button>
 
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
         className="max-w-7xl mx-auto"
       >
-        <span className="font-mono-tech text-xs uppercase tracking-[0.25em] text-[#ff2e4c]">
+        <span className="font-mono-tech text-xs uppercase tracking-[0.25em] text-[#c8372d] font-bold">
           Atelier Catalog
         </span>
         <h1 className="text-4xl md:text-5xl font-extrabold tracking-wide mt-2 mb-3">
-          SHOP <span className="font-serif-editorial italic font-normal text-[#ff2e4c]">Collection</span>
+          SHOP{" "}
+          <span className="font-serif-editorial italic font-normal text-[#c8372d]">
+            Collection
+          </span>
         </h1>
 
-        <p className="text-gray-400 max-w-2xl mb-8">
+        <p className="text-gray-600 max-w-2xl mb-8">
           Click any T-shirt, overshirt, cargo pant, or hoodie to pick your size
-          or launch it directly inside the 3D Customizer.
+          or customize its shade and print in our Studio.
         </p>
 
         {/* FILTER, SORT & SEARCH */}
@@ -84,8 +87,8 @@ export default function Shop() {
                 onClick={() => setCategory(cat)}
                 className={`px-4 py-1.5 rounded-full text-xs font-mono-tech border transition cursor-pointer ${
                   category === cat
-                    ? "bg-[#ff2e4c] border-[#ff2e4c] text-white"
-                    : "border-white/15 text-gray-300 hover:border-[#ff2e4c]"
+                    ? "bg-[#141414] border-[#141414] text-white font-bold"
+                    : "bg-white border-black/15 text-gray-700 hover:border-[#c8372d]"
                 }`}
               >
                 {cat === "Wishlist" ? `♥ Wishlist (${wishlist.length})` : cat}
@@ -97,7 +100,7 @@ export default function Shop() {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="bg-[#0c0d12] border border-white/15 rounded-full px-4 py-2 text-xs font-mono-tech text-white focus:outline-none focus:border-[#ff2e4c]"
+              className="bg-white border border-black/15 rounded-full px-4 py-2 text-xs font-mono-tech text-[#141414] focus:outline-none focus:border-[#c8372d]"
             >
               <option value="featured">Sort: Featured</option>
               <option value="low">Price: Low to High</option>
@@ -109,14 +112,14 @@ export default function Shop() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search shirts, pants, tees..."
-              className="bg-[#0c0d12] border border-white/15 rounded-full px-5 py-2 text-sm text-white focus:outline-none focus:border-[#ff2e4c] md:w-64"
+              className="bg-white border border-black/15 rounded-full px-5 py-2 text-sm text-[#141414] focus:outline-none focus:border-[#c8372d] md:w-64"
             />
           </div>
         </div>
 
         {/* PRODUCTS */}
         {filteredProducts.length === 0 ? (
-          <p className="text-gray-400 py-12 text-center">
+          <p className="text-gray-500 py-12 text-center">
             No products match your filter.
           </p>
         ) : (
@@ -126,7 +129,7 @@ export default function Shop() {
               return (
                 <div
                   key={product.id}
-                  className="bg-[#0c0d12] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ff2e4c] transition flex flex-col"
+                  className="bg-white border border-black/10 rounded-2xl overflow-hidden hover:border-[#c8372d] transition flex flex-col shadow-sm"
                 >
                   <div
                     className="aspect-[3/4] overflow-hidden cursor-pointer relative"
@@ -138,9 +141,9 @@ export default function Shop() {
                     <img
                       src={product.image}
                       alt={product.name}
-                      className="h-full w-full object-cover hover:scale-110 transition duration-500"
+                      className="h-full w-full object-cover hover:scale-105 transition duration-500"
                     />
-                    <span className="absolute top-3 left-3 bg-black/80 backdrop-blur px-3 py-1 rounded-full text-[11px] font-mono-tech text-gray-200">
+                    <span className="absolute top-3 left-3 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[11px] font-mono-tech font-bold text-[#141414] shadow-sm">
                       {product.category} · {product.tag}
                     </span>
                     <button
@@ -151,8 +154,8 @@ export default function Shop() {
                       }}
                       className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center backdrop-blur border transition cursor-pointer ${
                         isSaved
-                          ? "bg-[#ff2e4c] border-[#ff2e4c] text-white"
-                          : "bg-black/60 border-white/20 text-white hover:border-[#ff2e4c]"
+                          ? "bg-[#c8372d] border-[#c8372d] text-white"
+                          : "bg-white/85 border-black/15 text-[#141414] hover:border-[#c8372d]"
                       }`}
                       aria-label="Toggle wishlist"
                     >
@@ -164,11 +167,11 @@ export default function Shop() {
                     <div>
                       <div className="flex justify-between items-start gap-2">
                         <h3 className="font-bold text-lg">{product.name}</h3>
-                        <span className="text-[#ff2e4c] font-bold">
+                        <span className="text-[#c8372d] font-bold">
                           {formatINR(product.price)}
                         </span>
                       </div>
-                      <p className="text-xs text-gray-400 mt-1 line-clamp-2">
+                      <p className="text-xs text-gray-600 mt-1 line-clamp-2">
                         {product.description}
                       </p>
                     </div>
@@ -177,14 +180,14 @@ export default function Shop() {
                       <button
                         type="button"
                         onClick={() => openInStudio(product)}
-                        className="flex-1 text-xs py-2 border border-white/20 rounded-full hover:border-[#ff2e4c] hover:text-[#ff2e4c] cursor-pointer transition font-semibold"
+                        className="flex-1 text-xs py-2 border border-black/20 rounded-full hover:border-[#c8372d] hover:text-[#c8372d] cursor-pointer transition font-semibold"
                       >
-                        Customize 3D
+                        Customize
                       </button>
                       <button
                         disabled={!product.inStock}
                         onClick={() => addToCart(product, "M")}
-                        className="flex-1 text-xs py-2 bg-[#ff2e4c] hover:bg-[#e11d48] text-white rounded-full cursor-pointer transition font-semibold disabled:opacity-40"
+                        className="flex-1 text-xs py-2 bg-[#141414] hover:bg-[#c8372d] text-white rounded-full cursor-pointer transition font-semibold disabled:opacity-40"
                       >
                         {product.inStock ? "Add to Cart" : "Out of Stock"}
                       </button>
@@ -201,7 +204,7 @@ export default function Shop() {
       <AnimatePresence>
         {selectedProduct && (
           <motion.div
-            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center px-6"
+            className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center px-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -209,14 +212,14 @@ export default function Shop() {
           >
             <motion.div
               onClick={(e) => e.stopPropagation()}
-              initial={{ scale: 0.9, opacity: 0 }}
+              initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-[#0c0d12] border border-white/15 rounded-2xl max-w-2xl w-full overflow-hidden grid md:grid-cols-2 shadow-2xl relative"
+              exit={{ scale: 0.94, opacity: 0 }}
+              className="bg-white text-[#141414] border border-black/15 rounded-2xl max-w-2xl w-full overflow-hidden grid md:grid-cols-2 shadow-2xl relative"
             >
               <button
                 onClick={() => setSelectedProduct(null)}
-                className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-black/60 text-white hover:text-[#ff2e4c] cursor-pointer"
+                className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-white/90 text-[#141414] hover:text-[#c8372d] cursor-pointer shadow"
               >
                 ✕
               </button>
@@ -229,21 +232,21 @@ export default function Shop() {
 
               <div className="p-6 flex flex-col justify-between">
                 <div>
-                  <span className="text-xs font-mono-tech uppercase tracking-widest text-[#ff2e4c] font-semibold">
+                  <span className="text-xs font-mono-tech uppercase tracking-widest text-[#c8372d] font-bold">
                     {selectedProduct.category}
                   </span>
                   <h2 className="text-2xl font-bold mt-1">
                     {selectedProduct.name}
                   </h2>
-                  <p className="text-[#ff2e4c] text-xl font-bold mt-2">
+                  <p className="text-[#c8372d] text-xl font-bold mt-2">
                     {formatINR(selectedProduct.price)}
                   </p>
-                  <p className="text-gray-400 text-sm mt-3 leading-relaxed">
+                  <p className="text-gray-600 text-sm mt-3 leading-relaxed">
                     {selectedProduct.description}
                   </p>
 
                   <div className="mt-5">
-                    <p className="text-xs text-gray-400 uppercase tracking-wider mb-2">
+                    <p className="text-xs text-gray-500 uppercase tracking-wider mb-2">
                       Select Size
                     </p>
                     <div className="flex gap-2">
@@ -253,8 +256,8 @@ export default function Shop() {
                           onClick={() => setSelectedSize(s)}
                           className={`w-10 h-10 rounded-lg border text-sm font-semibold cursor-pointer transition ${
                             selectedSize === s
-                              ? "bg-[#ff2e4c] border-[#ff2e4c] text-white"
-                              : "border-white/20 text-gray-300 hover:border-[#ff2e4c]"
+                              ? "bg-[#141414] border-[#141414] text-white"
+                              : "border-black/15 text-gray-700 hover:border-black"
                           }`}
                         >
                           {s}
@@ -271,7 +274,7 @@ export default function Shop() {
                       addToCart(selectedProduct, selectedSize);
                       setSelectedProduct(null);
                     }}
-                    className="w-full py-3 bg-[#ff2e4c] hover:bg-[#e11d48] rounded-xl font-semibold transition cursor-pointer disabled:opacity-40"
+                    className="w-full py-3 bg-[#141414] hover:bg-[#c8372d] text-white rounded-xl font-semibold transition cursor-pointer disabled:opacity-40"
                   >
                     {selectedProduct.inStock
                       ? `Add to Cart — Size ${selectedSize}`
@@ -280,9 +283,9 @@ export default function Shop() {
                   <button
                     type="button"
                     onClick={() => openInStudio(selectedProduct)}
-                    className="w-full py-2.5 border border-white/20 hover:border-[#ff2e4c] rounded-xl text-sm font-semibold transition cursor-pointer"
+                    className="w-full py-2.5 border border-black/20 hover:border-[#c8372d] hover:text-[#c8372d] rounded-xl text-sm font-semibold transition cursor-pointer"
                   >
-                    Customize This Piece in 3D →
+                    Customize This Piece →
                   </button>
                 </div>
               </div>
