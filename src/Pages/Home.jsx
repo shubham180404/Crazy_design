@@ -6,42 +6,101 @@ import { useCart } from "../context/CartContext";
 import GarmentStudioPreview from "../Components/GarmentStudioPreview";
 
 const HERO_PRESETS = [
-  { id: "tshirt", label: "Boxy Tee", body: "#141418", accent: "#c8372d", text: "KINETIC 04" },
-  { id: "shirt", label: "Overshirt", body: "#4a3228", accent: "#d4af37", text: "ATELIER" },
-  { id: "pants", label: "Cargo Pant", body: "#37473a", accent: "#c8372d", text: "TACTICAL" },
-  { id: "hoodie", label: "Hoodie", body: "#1e293b", accent: "#c8372d", text: "MONOLITH" },
+  { id: "tshirt", label: "Boxy Tee", body: "#141418" },
+  { id: "shirt", label: "Overshirt", body: "#4a3228" },
+  { id: "pants", label: "Cargo Pant", body: "#37473a" },
+  { id: "hoodie", label: "Hoodie", body: "#1e293b" },
+  { id: "jacket", label: "Bomber Jacket", body: "#101014" },
 ];
 
-const CRAFT_STEPS = [
+const MODEL_LOOKBOOK = [
   {
-    num: "01",
-    title: "Real Garment Customizer",
-    desc: "Preview real T-shirts, overshirts, cargo pants, and hoodies. Switch shades, fabric GSM, and custom chest/back typography before ordering.",
+    id: "look-1",
+    title: "Urban Action Fit",
+    subtitle: "Athletic Varsity Bomber + Stealth Cargo",
+    type: "jacket",
+    color: "#141418",
+    image:
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=80",
   },
   {
-    num: "02",
-    title: "Architectural Cuts & 280–360 GSM",
-    desc: "Boxy drop-shoulder silhouettes, articulated 8-pocket ripstop cargos, and pre-shrunk combed cotton engineered to hold sculptural drape.",
+    id: "look-2",
+    title: "Studio Monochrome",
+    subtitle: "Kinetic Boxy Tee + Wide-Leg Trouser",
+    type: "tshirt",
+    color: "#141418",
+    image:
+      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80",
   },
   {
-    num: "03",
-    title: "Live Order Tracking & Admin Control",
-    desc: "Every order flows directly into our live tracker and Admin Dashboard—with instant WhatsApp studio quotes for custom drops.",
+    id: "look-3",
+    title: "Runway Street Editorial",
+    subtitle: "Atelier Overshirt + Carpenter Denim",
+    type: "shirt",
+    color: "#2c221e",
+    image:
+      "https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=900&q=80",
   },
 ];
+
+function Lookbook3DCard({ look, onCustomize }) {
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  const handleMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    setTilt({ x: -py * 12, y: px * 12 });
+  };
+
+  return (
+    <div
+      onMouseMove={handleMove}
+      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+      style={{ perspective: "1000px" }}
+    >
+      <motion.div
+        animate={{ rotateX: tilt.x, rotateY: tilt.y }}
+        transition={{ type: "spring", stiffness: 180, damping: 18 }}
+        className="group relative rounded-3xl overflow-hidden bg-white border border-black/10 shadow-lg aspect-[3/4]"
+        style={{ transformStyle: "preserve-3d" }}
+      >
+        <img
+          src={look.image}
+          alt={look.title}
+          className="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+        <div className="absolute bottom-5 left-5 right-5 text-white">
+          <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#ff6b60]">
+            Model Editorial
+          </div>
+          <h3 className="text-xl font-bold mt-0.5">{look.title}</h3>
+          <p className="text-xs text-gray-300 mt-1 mb-3">{look.subtitle}</p>
+          <button
+            type="button"
+            onClick={() => onCustomize(look)}
+            className="px-4 py-2 rounded-full bg-white text-[#141414] hover:bg-[#c8372d] hover:text-white text-xs font-bold transition cursor-pointer"
+          >
+            Customize This Look →
+          </button>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
 
 export default function Home() {
   const navigate = useNavigate();
   const { products } = useStore();
   const { addToCart } = useCart();
   const [heroPreset, setHeroPreset] = useState(HERO_PRESETS[0]);
-  const [activeStep, setActiveStep] = useState(0);
 
   const featured = products.slice(0, 6);
 
   return (
     <div className="bg-[#f6f3ec] text-[#141414]">
-      {/* EDITORIAL SPLIT HERO WITH REAL CLOTHING PREVIEW */}
+      {/* EDITORIAL SPLIT HERO WITH 3D TILT GARMENT PREVIEW */}
       <section className="relative min-h-screen pt-28 pb-16 px-6 flex items-center overflow-hidden">
         <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-10 items-center relative z-10">
           <motion.div
@@ -63,9 +122,9 @@ export default function Home() {
             </h1>
 
             <p className="text-gray-600 text-base md:text-lg max-w-xl leading-relaxed">
-              Tailored heavyweight tees, camp-collar overshirts, and 8-pocket
-              cargo trousers. Click any garment to customize its shade, fabric
-              weight, and print.
+              Tailored heavyweight tees, camp-collar overshirts, carpenter
+              denim, and 8-pocket cargo trousers. Click any garment to customize
+              its shade, fabric weight, and print.
             </p>
 
             {/* HERO QUICK GARMENT SWITCHER */}
@@ -106,12 +165,12 @@ export default function Home() {
                 onClick={() => navigate("/shop")}
                 className="px-7 py-3.5 border border-[#141414] bg-white hover:bg-[#141414] hover:text-white rounded-full font-semibold text-sm transition cursor-pointer"
               >
-                Explore Catalog
+                Explore Catalog ({products.length})
               </button>
             </div>
           </motion.div>
 
-          {/* REAL GARMENT PHOTO PREVIEW */}
+          {/* 3D-TILT REAL GARMENT PHOTO PREVIEW */}
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -121,11 +180,9 @@ export default function Home() {
             <GarmentStudioPreview
               garmentType={heroPreset.id}
               bodyColor={heroPreset.body}
-              accentColor={heroPreset.accent}
               fabricLabel="280 GSM Cotton"
               printText=""
               textColor="#ffffff"
-              emblem="NONE"
               printSide="Front"
             />
           </motion.div>
@@ -137,7 +194,7 @@ export default function Home() {
         <div className="animate-marquee font-mono-tech text-xs md:text-sm tracking-[0.25em] uppercase font-bold gap-12">
           <span>CRAZY DESIGN ATELIER</span>
           <span>✦</span>
-          <span>T-SHIRTS · OVERSHIRTS · CARGO PANTS · HOODIES</span>
+          <span>T-SHIRTS · OVERSHIRTS · CARGO PANTS · CARPENTER DENIM · BOMBERS</span>
           <span>✦</span>
           <span>CODE CRAZY10 FOR 10% OFF</span>
           <span>✦</span>
@@ -145,74 +202,46 @@ export default function Home() {
           <span>✦</span>
           <span>CRAZY DESIGN ATELIER</span>
           <span>✦</span>
-          <span>T-SHIRTS · OVERSHIRTS · CARGO PANTS · HOODIES</span>
+          <span>T-SHIRTS · OVERSHIRTS · CARGO PANTS · CARPENTER DENIM · BOMBERS</span>
         </div>
       </div>
 
-      {/* EDITORIAL CRAFT STORY */}
-      <section className="max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-12 items-center">
-        <div>
-          <span className="font-mono-tech text-xs uppercase tracking-[0.25em] text-[#c8372d] font-bold">
-            02 // The Atelier Standard
-          </span>
-          <h2 className="text-3xl md:text-5xl font-extrabold mt-2 mb-6">
-            Designed to be{" "}
-            <span className="font-serif-editorial italic font-normal text-[#c8372d]">
-              Tailored
+      {/* 3D ATHLETIC MODEL LOOKBOOK */}
+      <section className="max-w-7xl mx-auto px-6 py-24">
+        <div className="flex flex-wrap justify-between items-end gap-4 mb-10">
+          <div>
+            <span className="font-mono-tech text-xs uppercase tracking-[0.25em] text-[#c8372d] font-bold">
+              02 // 3D Model Lookbook
             </span>
-          </h2>
-          <div className="space-y-4">
-            {CRAFT_STEPS.map((step, i) => (
-              <button
-                key={step.num}
-                type="button"
-                onClick={() => setActiveStep(i)}
-                className={`w-full text-left p-5 rounded-2xl border transition cursor-pointer ${
-                  activeStep === i
-                    ? "bg-white border-[#c8372d] shadow-sm"
-                    : "bg-white/50 border-black/10 hover:border-black/25"
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <span className="font-mono-tech text-xs text-[#c8372d] font-bold">
-                    {step.num}
-                  </span>
-                  <h3 className="font-bold text-lg">{step.title}</h3>
-                </div>
-                <p className="text-sm text-gray-600 mt-2">{step.desc}</p>
-              </button>
-            ))}
+            <h2 className="text-3xl md:text-5xl font-extrabold mt-1">
+              ATHLETIC{" "}
+              <span className="font-serif-editorial italic font-normal text-[#c8372d]">
+                Streetwear
+              </span>
+            </h2>
           </div>
+          <p className="text-sm text-gray-600 max-w-md">
+            Hover over any lookbook frame for 3D depth tilt, or click to
+            customize the exact silhouette in our Studio.
+          </p>
         </div>
 
-        <div className="bg-white border border-black/10 rounded-3xl p-8 md:p-10 shadow-sm">
-          <div className="font-mono-tech text-xs uppercase tracking-widest text-gray-500 mb-3">
-            Atelier Highlight · {CRAFT_STEPS[activeStep].num}
-          </div>
-          <h3 className="text-2xl md:text-3xl font-extrabold mb-4">
-            {CRAFT_STEPS[activeStep].title}
-          </h3>
-          <p className="text-gray-600 leading-relaxed mb-8">
-            {CRAFT_STEPS[activeStep].desc}
-          </p>
-          <div className="grid grid-cols-3 gap-4 border-t border-black/10 pt-6">
-            <div>
-              <div className="text-2xl font-extrabold text-[#c8372d]">280+</div>
-              <div className="text-xs text-gray-500">GSM Cotton</div>
-            </div>
-            <div>
-              <div className="text-2xl font-extrabold">48h</div>
-              <div className="text-xs text-gray-500">Dispatch</div>
-            </div>
-            <div>
-              <div className="text-2xl font-extrabold text-emerald-700">4.9★</div>
-              <div className="text-xs text-gray-500">Client Rating</div>
-            </div>
-          </div>
+        <div className="grid gap-7 md:grid-cols-3">
+          {MODEL_LOOKBOOK.map((look) => (
+            <Lookbook3DCard
+              key={look.id}
+              look={look}
+              onCustomize={(l) =>
+                navigate(
+                  `/studio?type=${l.type}&color=${encodeURIComponent(l.color)}`,
+                )
+              }
+            />
+          ))}
         </div>
       </section>
 
-      {/* FEATURED CLOTHING */}
+      {/* FEATURED CLOTHING & PANTS */}
       <section className="bg-[#efeae0] py-20 px-6 border-t border-black/10">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-wrap justify-between items-end gap-4 mb-10">
@@ -223,7 +252,7 @@ export default function Home() {
               <h2 className="text-3xl md:text-4xl font-extrabold mt-1">
                 FEATURED{" "}
                 <span className="font-serif-editorial italic font-normal text-[#c8372d]">
-                  Garments
+                  Garments &amp; Pants
                 </span>
               </h2>
             </div>
@@ -231,7 +260,7 @@ export default function Home() {
               onClick={() => navigate("/shop")}
               className="font-mono-tech text-xs uppercase tracking-wider text-[#c8372d] font-bold hover:underline cursor-pointer"
             >
-              View Full Catalog →
+              View All {products.length} Pieces →
             </button>
           </div>
 

@@ -46,7 +46,7 @@ export const INITIAL_PRODUCTS = [
     description:
       "Articulated wide-leg ripstop cargo trousers with adjustable bungee cuffs and D-ring hardware.",
     image:
-      "https://i.pinimg.com/1200x/05/9f/0f/059f0fc25247f6e545ed713686b501d6.jpg",
+      "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=900&q=80",
   },
   {
     id: "shop-4",
@@ -61,7 +61,7 @@ export const INITIAL_PRODUCTS = [
     description:
       "Balloon-cut water-repellent nylon parachute pants with knee pleats and contrast toggle locks.",
     image:
-      "https://i.pinimg.com/736x/45/2a/79/452a7931329b004bc8f5b290bc1c2aed.jpg",
+      "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=80",
   },
   {
     id: "shop-5",
@@ -92,6 +92,36 @@ export const INITIAL_PRODUCTS = [
       "Double-layered hood, zero-drawstring minimalist front, and ultra-plush brushed fleece.",
     image:
       "https://raejeans.com/cdn/shop/products/H9487729f74c440f58ff46da209ecc3835_clipped_rev_2.jpg?v=1692246649",
+  },
+  {
+    id: "shop-7",
+    collection: "shop",
+    name: "Carpenter Indigo Denim Pant",
+    category: "Pants",
+    studioType: "pants",
+    defaultColor: "#1e293b",
+    price: 2199,
+    tag: "RAW DENIM",
+    inStock: true,
+    description:
+      "Relaxed straight-leg 14oz selvedge carpenter jeans with hammer loop and double-knee panels.",
+    image:
+      "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "shop-8",
+    collection: "shop",
+    name: "Wide-Leg Pleated Trouser",
+    category: "Pants",
+    studioType: "pants",
+    defaultColor: "#2c221e",
+    price: 1999,
+    tag: "TAILORED",
+    inStock: true,
+    description:
+      "Draped double-pleat tailored street trousers with concealed drawstring waist.",
+    image:
+      "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=80",
   },
   {
     id: "nc-1",
@@ -125,17 +155,17 @@ export const INITIAL_PRODUCTS = [
   {
     id: "nc-3",
     collection: "new",
-    name: "Stealth Pleated Cargo",
+    name: "Stealth Tech Jogger Pant",
     category: "Pants",
     studioType: "pants",
     defaultColor: "#111318",
-    price: 2099,
+    price: 1849,
     tag: "ATELIER",
     inStock: true,
     description:
-      "Tailored-meets-tactical wide trousers with concealed zip pockets and magnetic belt.",
+      "4-way stretch technical cargo joggers with waterproof zip pockets and tapered rib cuffs.",
     image:
-      "https://i.pinimg.com/736x/2b/46/66/2b4666b4cdb78d4a7e29854b000ba55f.jpg",
+      "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=900&q=80",
   },
   {
     id: "nc-4",
@@ -148,7 +178,7 @@ export const INITIAL_PRODUCTS = [
     tag: "HOT",
     inStock: true,
     description:
-      "Vintage enzyme-washed oversized tee ready for custom typography in our 3D Studio.",
+      "Vintage enzyme-washed oversized tee ready for custom typography in our Studio.",
     image:
       "https://i.pinimg.com/1200x/68/5b/21/685b21a84d67fcad17db13a967e37af1.jpg",
   },
@@ -169,16 +199,16 @@ export const INITIAL_PRODUCTS = [
   {
     id: "nc-6",
     collection: "new",
-    name: "Checkered Street Overshirt",
-    category: "Shirts",
-    studioType: "shirt",
-    defaultColor: "#241e26",
-    price: 1299,
-    tag: "LIMITED",
+    name: "Athletic Varsity Bomber",
+    category: "Jackets",
+    studioType: "jacket",
+    defaultColor: "#141418",
+    price: 2799,
+    tag: "MODEL PICK",
     inStock: true,
-    description: "Custom yarn-dyed check pattern cut in an exaggerated street silhouette.",
+    description: "Sculpted wool-blend body with matte vegan leather sleeves and chenille crest.",
     image:
-      "https://i.pinimg.com/1200x/c7/de/0d/c7de0d811bc523f4cd85a18bead52b85.jpg",
+      "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80",
   },
 ];
 
@@ -217,7 +247,7 @@ const INITIAL_INQUIRIES = [
     id: "INQ-101",
     name: "Kabir Shah",
     email: "kabir@example.com",
-    message: "Need 30 custom 3D-designed cargo pants & oversized tees for our studio team.",
+    message: "Need 30 custom cargo pants & oversized tees for our studio team.",
     status: "New",
     createdAt: "2026-12-20",
   },
@@ -239,21 +269,21 @@ export function formatINR(amount) {
 
 export function StoreProvider({ children }) {
   const [products, setProducts] = useState(() =>
-    loadStorage("cd_products_v2", INITIAL_PRODUCTS),
+    loadStorage("cd_products_v3", INITIAL_PRODUCTS),
   );
   const [orders, setOrders] = useState(() =>
-    loadStorage("cd_orders_v2", INITIAL_ORDERS),
+    loadStorage("cd_orders_v3", INITIAL_ORDERS),
   );
   const [inquiries, setInquiries] = useState(() =>
-    loadStorage("cd_inquiries_v2", INITIAL_INQUIRIES),
+    loadStorage("cd_inquiries_v3", INITIAL_INQUIRIES),
   );
   const [wishlist, setWishlist] = useState(() =>
-    loadStorage("cd_wishlist_v2", []),
+    loadStorage("cd_wishlist_v3", []),
   );
 
   useEffect(() => {
     try {
-      localStorage.setItem("cd_products_v2", JSON.stringify(products));
+      localStorage.setItem("cd_products_v3", JSON.stringify(products));
     } catch {
       // ignore
     }
@@ -261,7 +291,7 @@ export function StoreProvider({ children }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem("cd_orders_v2", JSON.stringify(orders));
+      localStorage.setItem("cd_orders_v3", JSON.stringify(orders));
     } catch {
       // ignore
     }
@@ -269,7 +299,7 @@ export function StoreProvider({ children }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem("cd_inquiries_v2", JSON.stringify(inquiries));
+      localStorage.setItem("cd_inquiries_v3", JSON.stringify(inquiries));
     } catch {
       // ignore
     }
@@ -277,7 +307,7 @@ export function StoreProvider({ children }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem("cd_wishlist_v2", JSON.stringify(wishlist));
+      localStorage.setItem("cd_wishlist_v3", JSON.stringify(wishlist));
     } catch {
       // ignore
     }
