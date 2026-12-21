@@ -77,32 +77,14 @@ export default function GarmentStudioPreview({
         </span>
       </div>
 
-      {/* Custom Print / Embroidery Preview Badge */}
-      {(printText || emblem !== "NONE") && (
+      {/* Clean Custom Text Overlay (only when user types text, no center box) */}
+      {printText && printText.trim() && (
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-8"
+          className="absolute inset-0 flex items-center justify-center pointer-events-none px-10"
           style={{ color: textColor }}
         >
-          <div
-            className="px-5 py-3 rounded-2xl backdrop-blur-[2px] border text-center shadow-lg"
-            style={{
-              borderColor: accentColor,
-              backgroundColor: "rgba(15, 15, 18, 0.35)",
-            }}
-          >
-            {emblem !== "NONE" && (
-              <div className="text-xl mb-1" style={{ color: accentColor }}>
-                {emblem === "AURA" && "◎"}
-                {emblem === "BOLT" && "⚡"}
-                {emblem === "GRID" && "⊞"}
-                {emblem === "CREST" && "❖"}
-              </div>
-            )}
-            {printText && (
-              <div className="font-display font-extrabold text-base sm:text-xl tracking-widest uppercase">
-                {printText}
-              </div>
-            )}
+          <div className="font-display font-extrabold text-lg sm:text-2xl tracking-widest uppercase text-center drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
+            {printText}
           </div>
         </div>
       )}

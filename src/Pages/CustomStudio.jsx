@@ -48,11 +48,9 @@ export default function CustomStudio() {
   const [bodyColor, setBodyColor] = useState(paramColor || "#141418");
   const [accentColor, setAccentColor] = useState("#c8372d");
   const [fabric, setFabric] = useState(FABRICS[0]);
-  const [emblem, setEmblem] = useState("AURA");
+  const [emblem, setEmblem] = useState("NONE");
   const [printSide, setPrintSide] = useState("Front");
-  const [printText, setPrintText] = useState(
-    paramName ? paramName.slice(0, 18) : "CRAZY DESIGN",
-  );
+  const [printText, setPrintText] = useState("");
   const [textColor, setTextColor] = useState("#ffffff");
   const [size, setSize] = useState("L");
   const [qty, setQty] = useState(1);

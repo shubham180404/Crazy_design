@@ -123,9 +123,9 @@ export default function Home() {
               bodyColor={heroPreset.body}
               accentColor={heroPreset.accent}
               fabricLabel="280 GSM Cotton"
-              printText={heroPreset.text}
+              printText=""
               textColor="#ffffff"
-              emblem="AURA"
+              emblem="NONE"
               printSide="Front"
             />
           </motion.div>
