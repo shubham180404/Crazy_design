@@ -45,7 +45,17 @@ export default function Admin() {
   const handleAddProduct = (e) => {
     e.preventDefault();
     if (!newProduct.name.trim() || !newProduct.price) return;
-    addProduct(newProduct);
+    const studioMap = {
+      "T-Shirts": "tshirt",
+      Shirts: "shirt",
+      Pants: "pants",
+      Hoodies: "hoodie",
+      Jackets: "jacket",
+    };
+    addProduct({
+      ...newProduct,
+      studioType: studioMap[newProduct.category] || "tshirt",
+    });
     setNewProduct({
       name: "",
       category: "Shirts",
@@ -237,9 +247,11 @@ export default function Admin() {
                   }
                   className="bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-sm text-white"
                 >
-                  <option value="Shirts">Shirts</option>
-                  <option value="Jackets">Jackets</option>
                   <option value="T-Shirts">T-Shirts</option>
+                  <option value="Shirts">Shirts</option>
+                  <option value="Pants">Pants</option>
+                  <option value="Hoodies">Hoodies</option>
+                  <option value="Jackets">Jackets</option>
                 </select>
                 <input
                   type="number"

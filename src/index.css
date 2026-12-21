@@ -1,5 +1,25 @@
 @import "tailwindcss";
 
+@layer base {
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #050507;
+    color: #f5f2eb;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Syne", sans-serif;
+  }
+
+  .font-serif-editorial {
+    font-family: "Instrument Serif", Georgia, serif;
+  }
+
+  .font-mono-tech {
+    font-family: "Space Mono", monospace;
+  }
+}
+
 @keyframes marquee-scroll {
   0% {
     transform: translateX(0%);
@@ -12,9 +32,16 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 24s linear infinite;
+  animation: marquee-scroll 26s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
 }

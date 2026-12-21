@@ -6,153 +6,179 @@ export const INITIAL_PRODUCTS = [
   {
     id: "shop-1",
     collection: "shop",
-    name: "Street Shirt",
-    category: "Shirts",
-    price: 1299,
-    tag: "ESSENTIAL",
-    inStock: true,
-    description:
-      "Relaxed-fit heavyweight cotton overshirt built for everyday street layering.",
-    image:
-      "https://i.pinimg.com/1200x/b6/af/96/b6af96b05fd3ab1c66c53277c8c016c1.jpg",
-  },
-  {
-    id: "shop-2",
-    collection: "shop",
-    name: "Premium Brown",
-    category: "Shirts",
+    name: "Kinetic Boxy Tee",
+    category: "T-Shirts",
+    studioType: "tshirt",
+    defaultColor: "#141418",
     price: 1199,
-    tag: "POPULAR",
-    inStock: true,
-    description:
-      "Earthy washed-cotton button-down with structured collar and matte buttons.",
-    image:
-      "https://i.pinimg.com/736x/45/2a/79/452a7931329b004bc8f5b290bc1c2aed.jpg",
-  },
-  {
-    id: "shop-3",
-    collection: "shop",
-    name: "Premium Shirt",
-    category: "Shirts",
-    price: 1499,
     tag: "280 GSM",
     inStock: true,
     description:
-      "Tailored urban silhouette crafted with breathable 280 GSM twill fabric.",
-    image:
-      "https://i.pinimg.com/736x/2b/46/66/2b4666b4cdb78d4a7e29854b000ba55f.jpg",
-  },
-  {
-    id: "shop-4",
-    collection: "shop",
-    name: "Denim Jacket",
-    category: "Jackets",
-    price: 1399,
-    tag: "BOXY FIT",
-    inStock: true,
-    description:
-      "Distressed boxy denim jacket with reinforced seams and utility pockets.",
-    image:
-      "https://i.pinimg.com/1200x/05/9f/0f/059f0fc25247f6e545ed713686b501d6.jpg",
-  },
-  {
-    id: "shop-5",
-    collection: "shop",
-    name: "Zipper T-shirt",
-    category: "T-Shirts",
-    price: 999,
-    tag: "DROP SHOULDER",
-    inStock: true,
-    description:
-      "Drop-shoulder quarter-zip tee in ultra-soft combed cotton jersey.",
+      "Heavyweight drop-shoulder tee with raw-edge neckline and custom 3D back-print canvas.",
     image:
       "https://i.pinimg.com/736x/60/e0/75/60e075920f86f2ef3b56c84a177a78ae.jpg",
   },
   {
-    id: "shop-6",
+    id: "shop-2",
     collection: "shop",
-    name: "Leather Jacket",
-    category: "Jackets",
-    price: 1299,
-    tag: "STATEMENT",
+    name: "Atelier Oversized Shirt",
+    category: "Shirts",
+    studioType: "shirt",
+    defaultColor: "#2c221e",
+    price: 1499,
+    tag: "SIGNATURE",
     inStock: true,
     description:
-      "Statement faux-leather biker jacket with satin lining and zip cuffs.",
+      "Architectural camp-collar overshirt in washed 260 GSM cotton twill with matte hardware.",
+    image:
+      "https://i.pinimg.com/1200x/b6/af/96/b6af96b05fd3ab1c66c53277c8c016c1.jpg",
+  },
+  {
+    id: "shop-3",
+    collection: "shop",
+    name: "Tactical 8-Pocket Cargo Pant",
+    category: "Pants",
+    studioType: "pants",
+    defaultColor: "#1d2420",
+    price: 1899,
+    tag: "NEW SILHOUETTE",
+    inStock: true,
+    description:
+      "Articulated wide-leg ripstop cargo trousers with adjustable bungee cuffs and D-ring hardware.",
+    image:
+      "https://i.pinimg.com/1200x/05/9f/0f/059f0fc25247f6e545ed713686b501d6.jpg",
+  },
+  {
+    id: "shop-4",
+    collection: "shop",
+    name: "Parachute Utility Pant",
+    category: "Pants",
+    studioType: "pants",
+    defaultColor: "#181c24",
+    price: 1799,
+    tag: "TRENDING",
+    inStock: true,
+    description:
+      "Balloon-cut water-repellent nylon parachute pants with knee pleats and contrast toggle locks.",
+    image:
+      "https://i.pinimg.com/736x/45/2a/79/452a7931329b004bc8f5b290bc1c2aed.jpg",
+  },
+  {
+    id: "shop-5",
+    collection: "shop",
+    name: "Obsidian Moto Jacket",
+    category: "Jackets",
+    studioType: "jacket",
+    defaultColor: "#101014",
+    price: 2499,
+    tag: "LIMITED",
+    inStock: true,
+    description:
+      "Cropped statement biker silhouette with satin lining, heavy metal zips, and custom back panel.",
     image:
       "https://i.pinimg.com/736x/f0/c6/07/f0c607ba6bfacc57bf275a5c474f05bf.jpg",
   },
   {
-    id: "nc-1",
-    collection: "new",
-    name: "Black Jacket",
-    category: "Jackets",
-    price: 1399,
-    tag: "BEST SELLER",
+    id: "shop-6",
+    collection: "shop",
+    name: "Monolith 360 GSM Hoodie",
+    category: "Hoodies",
+    studioType: "hoodie",
+    defaultColor: "#1f1419",
+    price: 1999,
+    tag: "360 GSM",
     inStock: true,
     description:
-      "Structured matte-black streetwear jacket with tonal stitching.",
+      "Double-layered hood, zero-drawstring minimalist front, and ultra-plush brushed fleece.",
     image:
       "https://raejeans.com/cdn/shop/products/H9487729f74c440f58ff46da209ecc3835_clipped_rev_2.jpg?v=1692246649",
   },
   {
+    id: "nc-1",
+    collection: "new",
+    name: "Cyber-Weave Camp Shirt",
+    category: "Shirts",
+    studioType: "shirt",
+    defaultColor: "#1e293b",
+    price: 1599,
+    tag: "DROP 04",
+    inStock: true,
+    description:
+      "Split-panel geometric overshirt designed for layered monochrome street fits.",
+    image:
+      "https://img.fantaskycdn.com/14ee0cbe5717c8fa117b88a6c4dcabc3_900x.jpeg",
+  },
+  {
     id: "nc-2",
     collection: "new",
-    name: "Flannel Shirt",
+    name: "Nomad Flannel Overshirt",
     category: "Shirts",
-    price: 1199,
-    tag: "NEW",
+    studioType: "shirt",
+    defaultColor: "#3b1d24",
+    price: 1399,
+    tag: "BEST SELLER",
     inStock: true,
-    description: "Brushed heavyweight flannel for effortless layered fits.",
+    description: "Brushed heavyweight flannel with dropped shoulders and twin chest pockets.",
     image:
       "https://i.pinimg.com/1200x/b9/af/ae/b9afaee91057cff1bf7b7ead17368b2c.jpg",
   },
   {
     id: "nc-3",
     collection: "new",
-    name: "Designer Shirt",
-    category: "Shirts",
-    price: 999,
-    tag: "LIMITED",
+    name: "Stealth Pleated Cargo",
+    category: "Pants",
+    studioType: "pants",
+    defaultColor: "#111318",
+    price: 2099,
+    tag: "ATELIER",
     inStock: true,
-    description: "Limited-drop graphic statement shirt with relaxed drape.",
+    description:
+      "Tailored-meets-tactical wide trousers with concealed zip pockets and magnetic belt.",
     image:
-      "https://img.fantaskycdn.com/14ee0cbe5717c8fa117b88a6c4dcabc3_900x.jpeg",
+      "https://i.pinimg.com/736x/2b/46/66/2b4666b4cdb78d4a7e29854b000ba55f.jpg",
   },
   {
     id: "nc-4",
     collection: "new",
-    name: "Checked Shirt",
-    category: "Shirts",
-    price: 1199,
+    name: "Acid-Wash Graphic Tee",
+    category: "T-Shirts",
+    studioType: "tshirt",
+    defaultColor: "#26262a",
+    price: 999,
     tag: "HOT",
     inStock: true,
-    description: "Classic check pattern reimagined in an oversized street cut.",
-    image:
-      "https://i.pinimg.com/1200x/c7/de/0d/c7de0d811bc523f4cd85a18bead52b85.jpg",
-  },
-  {
-    id: "nc-5",
-    collection: "new",
-    name: "Zipper T-Shirt",
-    category: "T-Shirts",
-    price: 699,
-    tag: "TRENDING",
-    inStock: true,
-    description: "Minimalist zip-collar tee with breathable cotton blend.",
+    description:
+      "Vintage enzyme-washed oversized tee ready for custom typography in our 3D Studio.",
     image:
       "https://i.pinimg.com/1200x/68/5b/21/685b21a84d67fcad17db13a967e37af1.jpg",
   },
   {
-    id: "nc-6",
+    id: "nc-5",
     collection: "new",
-    name: "Two Pockets Shirt",
+    name: "Two-Pocket Utility Shirt",
     category: "Shirts",
-    price: 1299,
+    studioType: "shirt",
+    defaultColor: "#232924",
+    price: 1449,
     tag: "PREMIUM",
     inStock: true,
-    description: "Dual-chest utility pocket overshirt in crisp woven twill.",
+    description: "Crisp structured twill overshirt with contrast stitching and boxy hem.",
     image:
       "https://i.pinimg.com/1200x/a2/7d/d8/a27dd8e322e6259614ed475fd682c71a.jpg",
+  },
+  {
+    id: "nc-6",
+    collection: "new",
+    name: "Checkered Street Overshirt",
+    category: "Shirts",
+    studioType: "shirt",
+    defaultColor: "#241e26",
+    price: 1299,
+    tag: "LIMITED",
+    inStock: true,
+    description: "Custom yarn-dyed check pattern cut in an exaggerated street silhouette.",
+    image:
+      "https://i.pinimg.com/1200x/c7/de/0d/c7de0d811bc523f4cd85a18bead52b85.jpg",
   },
 ];
 
@@ -164,11 +190,11 @@ const INITIAL_ORDERS = [
     address: "CG Road, Ahmedabad, Gujarat",
     payment: "UPI",
     status: "Shipped",
-    total: 2598,
-    createdAt: "2026-12-17",
+    total: 3098,
+    createdAt: "2026-12-19",
     items: [
-      { id: "shop-1", name: "Street Shirt", size: "L", quantity: 1, price: 1299 },
-      { id: "shop-6", name: "Leather Jacket", size: "M", quantity: 1, price: 1299 },
+      { id: "shop-1", name: "Kinetic Boxy Tee", size: "L", quantity: 1, price: 1199 },
+      { id: "shop-3", name: "Tactical 8-Pocket Cargo Pant", size: "M", quantity: 1, price: 1899 },
     ],
   },
   {
@@ -178,10 +204,10 @@ const INITIAL_ORDERS = [
     address: "Piplag Road, Nadiad, Gujarat",
     payment: "COD",
     status: "Packing",
-    total: 1399,
-    createdAt: "2026-12-18",
+    total: 1999,
+    createdAt: "2026-12-20",
     items: [
-      { id: "nc-1", name: "Black Jacket", size: "M", quantity: 1, price: 1399 },
+      { id: "shop-6", name: "Monolith 360 GSM Hoodie", size: "M", quantity: 1, price: 1999 },
     ],
   },
 ];
@@ -191,9 +217,9 @@ const INITIAL_INQUIRIES = [
     id: "INQ-101",
     name: "Kabir Shah",
     email: "kabir@example.com",
-    message: "Looking for 25 custom oversized hoodies for our college fest.",
+    message: "Need 30 custom 3D-designed cargo pants & oversized tees for our studio team.",
     status: "New",
-    createdAt: "2026-12-18",
+    createdAt: "2026-12-20",
   },
 ];
 
@@ -213,21 +239,21 @@ export function formatINR(amount) {
 
 export function StoreProvider({ children }) {
   const [products, setProducts] = useState(() =>
-    loadStorage("cd_products", INITIAL_PRODUCTS),
+    loadStorage("cd_products_v2", INITIAL_PRODUCTS),
   );
   const [orders, setOrders] = useState(() =>
-    loadStorage("cd_orders", INITIAL_ORDERS),
+    loadStorage("cd_orders_v2", INITIAL_ORDERS),
   );
   const [inquiries, setInquiries] = useState(() =>
-    loadStorage("cd_inquiries", INITIAL_INQUIRIES),
+    loadStorage("cd_inquiries_v2", INITIAL_INQUIRIES),
   );
   const [wishlist, setWishlist] = useState(() =>
-    loadStorage("cd_wishlist", []),
+    loadStorage("cd_wishlist_v2", []),
   );
 
   useEffect(() => {
     try {
-      localStorage.setItem("cd_products", JSON.stringify(products));
+      localStorage.setItem("cd_products_v2", JSON.stringify(products));
     } catch {
       // ignore
     }
@@ -235,7 +261,7 @@ export function StoreProvider({ children }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem("cd_orders", JSON.stringify(orders));
+      localStorage.setItem("cd_orders_v2", JSON.stringify(orders));
     } catch {
       // ignore
     }
@@ -243,7 +269,7 @@ export function StoreProvider({ children }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem("cd_inquiries", JSON.stringify(inquiries));
+      localStorage.setItem("cd_inquiries_v2", JSON.stringify(inquiries));
     } catch {
       // ignore
     }
@@ -251,7 +277,7 @@ export function StoreProvider({ children }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem("cd_wishlist", JSON.stringify(wishlist));
+      localStorage.setItem("cd_wishlist_v2", JSON.stringify(wishlist));
     } catch {
       // ignore
     }
@@ -269,6 +295,8 @@ export function StoreProvider({ children }) {
     const newProd = {
       ...product,
       id: `custom-${Date.now()}`,
+      studioType: product.studioType || "tshirt",
+      defaultColor: product.defaultColor || "#141418",
       price: Number(product.price) || 999,
       inStock: true,
     };
