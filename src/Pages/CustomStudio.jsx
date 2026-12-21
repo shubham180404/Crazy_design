@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useCart } from "../context/CartContext";
 import { formatINR } from "../context/StoreContext";
-import Garment3DViewer from "../Components/Garment3DViewer";
+import GarmentStudioPreview from "../Components/GarmentStudioPreview";
 
 const GARMENTS = [
   { id: "tshirt", name: "Boxy T-Shirt", basePrice: 999 },
@@ -25,10 +25,10 @@ const PALETTE = [
 ];
 
 const FABRICS = [
-  { id: "cotton", label: "280 GSM Cotton", extra: 0, roughness: 0.85, metalness: 0.04 },
-  { id: "fleece", label: "360 GSM Fleece", extra: 250, roughness: 0.95, metalness: 0.02 },
-  { id: "ripstop", label: "Ripstop Nylon", extra: 200, roughness: 0.55, metalness: 0.15 },
-  { id: "satin", label: "Liquid Satin", extra: 350, roughness: 0.28, metalness: 0.35 },
+  { id: "cotton", label: "280 GSM Cotton", extra: 0 },
+  { id: "fleece", label: "360 GSM Fleece", extra: 250 },
+  { id: "ripstop", label: "Ripstop Nylon", extra: 200 },
+  { id: "satin", label: "Liquid Satin", extra: 350 },
 ];
 
 const EMBLEMS = ["AURA", "BOLT", "GRID", "CREST", "NONE"];
@@ -51,11 +51,12 @@ export default function CustomStudio() {
   const [fabric, setFabric] = useState(FABRICS[0]);
   const [emblem, setEmblem] = useState("AURA");
   const [printSide, setPrintSide] = useState("Front");
-  const [printText, setPrintText] = useState(paramName ? paramName.slice(0, 18) : "CRAZY DESIGN");
+  const [printText, setPrintText] = useState(
+    paramName ? paramName.slice(0, 18) : "CRAZY DESIGN",
+  );
   const [textColor, setTextColor] = useState("#f5f2eb");
   const [size, setSize] = useState("L");
   const [qty, setQty] = useState(1);
-  const [autoRotate, setAutoRotate] = useState(true);
 
   useEffect(() => {
     if (paramType) {
@@ -68,14 +69,17 @@ export default function CustomStudio() {
     }
   }, [paramType, paramColor]);
 
-  const unitPrice = garment.basePrice + fabric.extra + (printText.trim() || emblem !== "NONE" ? 150 : 0);
+  const unitPrice =
+    garment.basePrice +
+    fabric.extra +
+    (printText.trim() || emblem !== "NONE" ? 150 : 0);
   const totalPrice = unitPrice * qty;
 
   const handleAddCustom = () => {
     addToCart(
       {
-        id: `3d-${garment.id}-${bodyColor}-${sleeveColor}-${fabric.id}-${emblem}-${printText}`,
-        name: `3D Custom ${garment.name} (${fabric.label})`,
+        id: `studio-${garment.id}-${bodyColor}-${sleeveColor}-${fabric.id}-${emblem}-${printText}`,
+        name: `Custom ${garment.name} (${fabric.label})`,
         price: unitPrice,
         image:
           "https://i.pinimg.com/1200x/b6/af/96/b6af96b05fd3ab1c66c53277c8c016c1.jpg",
@@ -85,7 +89,7 @@ export default function CustomStudio() {
   };
 
   const whatsappUrl = `https://wa.me/916354278060?text=${encodeURIComponent(
-    `Hi Crazy Design Atelier! Custom 3D Order:\n• Garment: ${garment.name}\n• Body: ${bodyColor} | Sleeves/Pockets: ${sleeveColor} | Accent: ${accentColor}\n• Fabric: ${fabric.label}\n• Emblem: ${emblem} (${printSide})\n• Text: "${printText || "None"}"\n• Size: ${size} × ${qty}\n• Total: ${formatINR(totalPrice)}`,
+    `Hi Crazy Design Atelier! Custom Order:\n• Garment: ${garment.name}\n• Body: ${bodyColor} | Sleeves/Pockets: ${sleeveColor} | Accent: ${accentColor}\n• Fabric: ${fabric.label}\n• Emblem: ${emblem} (${printSide})\n• Text: "${printText || "None"}"\n• Size: ${size} × ${qty}\n• Total: ${formatINR(totalPrice)}`,
   )}`;
 
   return (
@@ -98,47 +102,45 @@ export default function CustomStudio() {
         >
           <div>
             <span className="font-mono-tech text-xs uppercase tracking-[0.25em] text-[#ff2e4c]">
-              01 // Interactive 3D Atelier
+              01 // Interactive Garment Atelier
             </span>
             <h1 className="text-4xl md:text-5xl font-extrabold mt-2">
-              CUSTOMIZE IN <span className="font-serif-editorial italic font-normal text-[#ff2e4c]">3D</span>
+              CUSTOMIZE{" "}
+              <span className="font-serif-editorial italic font-normal text-[#ff2e4c]">
+                Your Fit
+              </span>
             </h1>
           </div>
 
           <button
             type="button"
-            onClick={() => setAutoRotate((r) => !r)}
-            className={`px-4 py-2 rounded-full font-mono-tech text-xs border transition cursor-pointer ${
-              autoRotate
-                ? "border-[#ff2e4c] text-[#ff2e4c] bg-[#ff2e4c]/10"
-                : "border-white/15 text-gray-400"
-            }`}
+            onClick={() =>
+              setPrintSide((s) => (s === "Front" ? "Back" : "Front"))
+            }
+            className="px-4 py-2 rounded-full font-mono-tech text-xs border border-[#ff2e4c] text-[#ff2e4c] bg-[#ff2e4c]/10 cursor-pointer hover:bg-[#ff2e4c] hover:text-white transition"
           >
-            {autoRotate ? "⟳ AUTO-ROTATE: ON" : "⟳ AUTO-ROTATE: OFF"}
+            ⟳ FLIP VIEW: {printSide.toUpperCase()}
           </button>
         </motion.div>
 
         <div className="grid lg:grid-cols-12 gap-8 items-start">
-          {/* 3D CANVAS */}
+          {/* TAILORED CLOTHING PREVIEW */}
           <div className="lg:col-span-7 h-[520px] lg:h-[640px] sticky top-24">
-            <Garment3DViewer
+            <GarmentStudioPreview
               garmentType={garment.id}
               bodyColor={bodyColor}
               sleeveColor={sleeveColor}
               accentColor={accentColor}
-              roughness={fabric.roughness}
-              metalness={fabric.metalness}
+              fabricLabel={fabric.label}
               printText={printText}
               textColor={textColor}
               emblem={emblem}
               printSide={printSide}
-              autoRotate={autoRotate}
             />
           </div>
 
           {/* CUSTOMIZER CONTROLS */}
           <div className="lg:col-span-5 bg-[#0c0d12]/90 backdrop-blur-xl border border-white/10 rounded-3xl p-6 space-y-6">
-            {/* 1. GARMENT TYPE */}
             <div>
               <label className="font-mono-tech text-[11px] uppercase tracking-widest text-gray-400 block mb-2.5">
                 1. Silhouette (T-Shirt / Shirt / Pant / Hoodie / Jacket)
@@ -164,7 +166,6 @@ export default function CustomStudio() {
               </div>
             </div>
 
-            {/* 2. ZONE COLORS */}
             <div className="space-y-4">
               <div>
                 <label className="font-mono-tech text-[11px] uppercase tracking-widest text-gray-400 block mb-2">
@@ -178,7 +179,9 @@ export default function CustomStudio() {
                       title={c.name}
                       onClick={() => setBodyColor(c.hex)}
                       className={`w-7 h-7 rounded-full border-2 cursor-pointer transition ${
-                        bodyColor === c.hex ? "border-[#ff2e4c] scale-110" : "border-white/20"
+                        bodyColor === c.hex
+                          ? "border-[#ff2e4c] scale-110"
+                          : "border-white/20"
                       }`}
                       style={{ backgroundColor: c.hex }}
                     />
@@ -189,7 +192,9 @@ export default function CustomStudio() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="font-mono-tech text-[11px] uppercase tracking-widest text-gray-400 block mb-2">
-                    {garment.id === "pants" ? "Cargo Pockets" : "Sleeves / Panels"}
+                    {garment.id === "pants"
+                      ? "Cargo Pockets"
+                      : "Sleeves / Panels"}
                   </label>
                   <div className="flex flex-wrap gap-1.5">
                     {PALETTE.slice(0, 6).map((c) => (
@@ -198,7 +203,9 @@ export default function CustomStudio() {
                         type="button"
                         onClick={() => setSleeveColor(c.hex)}
                         className={`w-6 h-6 rounded-full border-2 cursor-pointer ${
-                          sleeveColor === c.hex ? "border-[#ff2e4c] scale-110" : "border-white/20"
+                          sleeveColor === c.hex
+                            ? "border-[#ff2e4c] scale-110"
+                            : "border-white/20"
                         }`}
                         style={{ backgroundColor: c.hex }}
                       />
@@ -217,7 +224,9 @@ export default function CustomStudio() {
                         type="button"
                         onClick={() => setAccentColor(c.hex)}
                         className={`w-6 h-6 rounded-full border-2 cursor-pointer ${
-                          accentColor === c.hex ? "border-white scale-110" : "border-white/20"
+                          accentColor === c.hex
+                            ? "border-white scale-110"
+                            : "border-white/20"
                         }`}
                         style={{ backgroundColor: c.hex }}
                       />
@@ -227,7 +236,6 @@ export default function CustomStudio() {
               </div>
             </div>
 
-            {/* 3. FABRIC MATERIAL */}
             <div>
               <label className="font-mono-tech text-[11px] uppercase tracking-widest text-gray-400 block mb-2">
                 3. Fabric Texture &amp; Weight
@@ -253,11 +261,10 @@ export default function CustomStudio() {
               </div>
             </div>
 
-            {/* 4. 3D GRAPHIC & TYPOGRAPHY */}
             <div className="space-y-3">
               <div className="flex justify-between items-center">
                 <label className="font-mono-tech text-[11px] uppercase tracking-widest text-gray-400">
-                  4. 3D Graphic Emblem &amp; Print
+                  4. Graphic Emblem &amp; Print
                 </label>
                 {garment.id !== "pants" && (
                   <div className="flex gap-1">
@@ -302,7 +309,7 @@ export default function CustomStudio() {
                   maxLength={20}
                   value={printText}
                   onChange={(e) => setPrintText(e.target.value)}
-                  placeholder="Custom 3D print text..."
+                  placeholder="Custom print text..."
                   className="flex-1 bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#ff2e4c]"
                 />
                 <input
@@ -315,7 +322,6 @@ export default function CustomStudio() {
               </div>
             </div>
 
-            {/* 5. SIZE & QTY */}
             <div className="flex items-center justify-between gap-4">
               <div className="flex gap-1.5">
                 {SIZES.map((s) => (
@@ -353,7 +359,6 @@ export default function CustomStudio() {
               </div>
             </div>
 
-            {/* CTA */}
             <div className="border-t border-white/10 pt-4 flex flex-col gap-2.5">
               <button
                 type="button"

@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { formatINR, useStore } from "../context/StoreContext";
 import { useCart } from "../context/CartContext";
-import Garment3DViewer from "../Components/Garment3DViewer";
+import GarmentStudioPreview from "../Components/GarmentStudioPreview";
 
 const HERO_PRESETS = [
   { id: "tshirt", label: "Boxy Tee", body: "#141418", sleeve: "#1e293b", accent: "#ff2e4c", text: "KINETIC 04" },
@@ -118,18 +118,16 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             className="lg:col-span-6 h-[480px] sm:h-[560px]"
           >
-            <Garment3DViewer
+            <GarmentStudioPreview
               garmentType={heroPreset.id}
               bodyColor={heroPreset.body}
               sleeveColor={heroPreset.sleeve}
               accentColor={heroPreset.accent}
-              roughness={0.82}
-              metalness={0.08}
+              fabricLabel="280 GSM Cotton"
               printText={heroPreset.text}
               textColor="#f5f2eb"
               emblem="AURA"
               printSide="Front"
-              autoRotate={true}
             />
           </motion.div>
         </div>
